@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Guild Trivia flow', () => {
 
     test('Improve your skills button is visible and green', async ({ page }) => {
-        await page.goto('https://guild.legion-it.services/');
+        await page.goto('/');
         await expect(page).toHaveTitle('Legion QA Guild Signup');
 
         const improveButton = page.getByTestId('improve-skills-button');
@@ -16,17 +16,17 @@ test.describe('Guild Trivia flow', () => {
     });
 
     test('Clicking on Improve your skills button should redirect to trivia page', async ({ page }) => {
-        await page.goto('https://guild.legion-it.services/');
+        await page.goto('/');
 
         const improveButton = page.getByTestId('improve-skills-button');
         await improveButton.click();
 
-        await expect(page).toHaveURL('https://guild.legion-it.services/trivia.html');
+        await expect(page).toHaveURL('/trivia.html');
         await expect(page).toHaveTitle('Legion QA Wizards Trainer Guild');
     });
 
     test('Trivia page should have input fields "Name" and "Number of Questions"', async ({ page }) => {
-        await page.goto('https://guild.legion-it.services/trivia.html');
+        await page.goto('/trivia.html');
 
         // Trivia page has no data-testid attributes, so elements are located by id
         const numberOfQuestionsInput = page.locator('#maxQuestions');
@@ -37,7 +37,7 @@ test.describe('Guild Trivia flow', () => {
     });
 
     test('User can start the game with name and number of questions', async ({ page }) => {
-        await page.goto('https://guild.legion-it.services/trivia.html');
+        await page.goto('/trivia.html');
 
         const numberOfQuestionsInput = page.locator('#maxQuestions');
         const nameInput = page.locator('#playerName');
@@ -65,7 +65,7 @@ test.describe('Guild Trivia flow', () => {
 
     test('Clicking Back to Home button should open homepage with Improve your skills button', async ({ page }) => {
         // Back to Home disappears after the game starts (Bug #1 in README), so the game is not started here
-        await page.goto('https://guild.legion-it.services/trivia.html');
+        await page.goto('/trivia.html');
 
         // The button has no id or data-testid, so it is located by role and visible text
         const backButton = page.getByRole('button', { name: 'Back to Home' });
@@ -73,7 +73,7 @@ test.describe('Guild Trivia flow', () => {
         await expect(backButton).toBeVisible();
         await backButton.click();
 
-        await expect(page).toHaveURL('https://guild.legion-it.services/index.html');
+        await expect(page).toHaveURL('/index.html');
 
         const improveButton = page.getByTestId('improve-skills-button');
         await expect(improveButton).toBeVisible();
